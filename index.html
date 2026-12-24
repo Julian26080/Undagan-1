@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Wedding Of</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Kaushan+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Animasi loading -->
+  <div id="loader"><div class="ring"></div></div>
+
+  <!-- Halaman pembuka -->
+  <section id="cover">
+    <div class="petals" aria-hidden="true"></div>
+    <div class="cover-in">
+      <p class="sub">The Wedding Of</p>
+      <h1 id="cvNames" class="names"></h1>
+      <p id="cvDate" class="sub"></p>
+      <p class="guest">Kepada Yth.<br><b id="guest">Tamu Undangan</b></p>
+      <button id="openBtn" class="btn"><i data-lucide="mail-open"></i> Buka Undangan</button>
+    </div>
+  </section>
+
+  <!-- Konten utama (diisi script.js dari config.js) -->
+  <main id="main" hidden>
+    <section id="hero" class="hero">
+      <div class="cover-in">
+        <h2 id="heroNames" class="names"></h2>
+        <p class="marry">Akan menikah</p>
+        <p id="dMonth" class="script"></p>
+        <div class="dateRow"><span id="dDay"></span><b id="dNum"></b><span id="dTime"></span></div>
+        <p id="dYear" class="script"></p>
+      </div>
+    </section>
+
+    <section id="countSec" class="sec tight">
+      <p id="heroLine" class="lead center reveal"></p>
+      <div id="countdown" class="countdown"></div>
+      <div class="hearts"><img id="heartA" alt=""><img id="heartB" alt=""></div>
+    </section>
+
+    <section id="couple" class="sec">
+      <div id="mandala" class="mandala"></div>
+      <h2 class="title reveal">Detail</h2>
+      <p id="opening" class="lead center reveal"></p>
+      <p id="quote" class="quote center reveal"></p>
+      <div id="coupleBox" class="couple"></div>
+    </section>
+
+    <section id="event" class="sec alt">
+      <p class="lead center venueHead">Tempat pernikahan kami</p>
+      <div class="brush"><img id="brushImg" alt="Lokasi acara"></div>
+      <h2 class="program">Program</h2>
+      <div id="eventBox" class="progList"></div>
+    </section>
+
+    <section id="story" class="sec">
+      <h2 class="title reveal">Kisah Kami</h2>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section id="gallery" class="sec alt">
+      <h2 class="title reveal">Galeri</h2>
+      <div id="galleryBox" class="masonry"></div>
+    </section>
+
+    <section id="gift" class="sec">
+      <h2 class="title reveal">Hadiah Pernikahan</h2>
+      <p class="lead center reveal">Doa restu Anda adalah hadiah terindah. Bila ingin berbagi tanda kasih, kami menyediakan:</p>
+      <div id="giftBox" class="cards"></div>
+      <p id="giftAddr" class="lead center reveal"></p>
+    </section>
+
+    <section id="rsvp" class="sec alt">
+      <h2 class="title reveal">Konfirmasi Kehadiran</h2>
+      <form id="rsvpForm" class="form reveal">
+        <input name="name" placeholder="Nama lengkap" required maxlength="60">
+        <select name="guests" aria-label="Jumlah tamu">
+          <option value="1">1 orang</option><option value="2">2 orang</option>
+          <option value="3">3 orang</option><option value="4">4 orang</option>
+        </select>
+        <div class="radios">
+          <label><input type="radio" name="attend" value="Hadir" checked> Hadir</label>
+          <label><input type="radio" name="attend" value="Tidak hadir"> Tidak hadir</label>
+        </div>
+        <textarea name="message" rows="3" placeholder="Ucapan dan doa" maxlength="300"></textarea>
+        <button class="btn" type="submit"><i data-lucide="send"></i> Kirim konfirmasi</button>
+      </form>
+    </section>
+
+    <section id="wishes" class="sec">
+      <h2 class="title reveal">Ucapan &amp; Doa</h2>
+      <form id="wishForm" class="form reveal">
+        <input name="name" placeholder="Nama Anda" required maxlength="60">
+        <textarea name="message" rows="3" placeholder="Tulis ucapan untuk kami" required maxlength="300"></textarea>
+        <button class="btn" type="submit"><i data-lucide="message-circle-heart"></i> Kirim ucapan</button>
+      </form>
+      <div id="wishList" class="wishes"></div>
+    </section>
+
+    <section id="closing" class="closing">
+      <div class="cover-in">
+        <p id="closingText" class="lead"></p>
+        <h2 id="closingNames" class="names"></h2>
+        <p class="sub">Dengan cinta, kami yang berbahagia</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navigasi bawah (mudah dijangkau jempol) -->
+  <nav id="nav" hidden>
+    <a href="#hero" aria-label="Awal"><i data-lucide="home"></i></a>
+    <a href="#couple" aria-label="Mempelai"><i data-lucide="users"></i></a>
+    <a href="#event" aria-label="Acara"><i data-lucide="calendar-days"></i></a>
+    <a href="#story" aria-label="Kisah"><i data-lucide="heart"></i></a>
+    <a href="#gallery" aria-label="Galeri"><i data-lucide="image"></i></a>
+    <a href="#gift" aria-label="Hadiah"><i data-lucide="gift"></i></a>
+    <a href="#rsvp" aria-label="RSVP"><i data-lucide="mail-check"></i></a>
+  </nav>
+
+  <!-- Tombol melayang -->
+  <button id="musicBtn" class="fab" aria-label="Putar atau jeda musik" hidden><i data-lucide="music"></i></button>
+  <button id="topBtn" class="fab top" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+  <!-- Lightbox galeri -->
+  <div id="lightbox" hidden>
+    <button class="lb-x" aria-label="Tutup"><i data-lucide="x"></i></button>
+    <button class="lb-p" aria-label="Sebelumnya"><i data-lucide="chevron-left"></i></button>
+    <img alt="">
+    <button class="lb-n" aria-label="Berikutnya"><i data-lucide="chevron-right"></i></button>
+  </div>
+  <div id="toast" role="status"></div>
+
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
